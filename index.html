@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard PCI – Gestión Humana (Sede Chimbote)</title>
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js vía CDN para gráficos de barras interactivos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter y JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        alert: {
+                            600: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-btn-active {
+            border-bottom: 3px solid #059669;
+            color: #1e3a8a;
+            font-weight: 700;
+            background-color: #f8fafc;
+        }
+        /* Scrollbar personalizado para el visor de código */
+        .code-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .code-scroll::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-anim {
+            animation: slideIn 0.25s ease-out forwards;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.right-4{right:1rem}.top-0{top:0px}.top-4{top:1rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.mr-1{margin-right:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-72{height:18rem}.max-h-80{max-height:20rem}.max-h-\[540px\]{max-height:540px}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-48{width:12rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-xs{max-width:20rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-blue-700{--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.border-blue-700\/60{border-color:rgb(29 78 216 / 0.6)}.border-blue-800{--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/60{background-color:rgb(236 253 245 / 0.6)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-navy-800{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.bg-navy-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-navy-950\/70{background-color:rgb(23 37 84 / 0.7)}.bg-navy-950\/80{background-color:rgb(23 37 84 / 0.8)}.bg-navy-950\/90{background-color:rgb(23 37 84 / 0.9)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-3{padding-left:0.75rem}.pl-4{padding-left:1rem}.pr-3{padding-right:0.75rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-alert-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-navy-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-navy-800:hover{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-alert-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:text-navy-900:hover{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-emerald-600:focus{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(5 150 105 / var(--tw-ring-opacity, 1))}.focus\:ring-navy-900:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 138 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Contenedor de Notificaciones Toast (Sin alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="bg-navy-900 text-white shadow-md border-b-4 border-emerald-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <!-- Badges Institucionales -->
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-3 py-1 text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white rounded-full shadow-sm">
+                            PROYECTO DE CERTIFICACIÓN INTERMEDIA (PCI) • UCV NUEVO CHIMBOTE
+                        </span>
+                        <span class="px-2.5 py-0.5 text-xs font-medium bg-navy-950/70 text-blue-200 border border-blue-700/60 rounded-full">
+                            Gestión de Procesos y de la Calidad • 2026
+                        </span>
+                    </div>
+                    <!-- Título Principal -->
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                        Dashboard PCI – Gestión Humana
+                    </h1>
+                    <!-- Subtítulo del Proceso y Empresa Anonimizada -->
+                    <p class="text-xs sm:text-sm text-blue-100 mt-1.5 font-medium">
+                        Proceso de Soporte: <span class="text-emerald-300 font-semibold">Reclutamiento, Selección e Inducción de Personal Operativo</span> | Empresa Agroindustrial Láctea L.G. S.A. – Sede Chimbote
+                    </p>
+                </div>
+
+                <!-- Etiqueta de Confidencialidad -->
+                <div class="bg-navy-950/80 border border-blue-800 rounded-xl p-3.5 text-xs text-blue-100 space-y-1 flex-shrink-0">
+                    <div class="font-bold text-emerald-300 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                        Anexo 01 • Evidencia Digital Interactiva
+                    </div>
+                    <div>Organización anonimizada • Datos operativos simulados</div>
+                    <div class="text-blue-300">Periodo evaluado: 12 semanas Antes vs. 12 semanas Después</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVEGACIÓN DE 4 PESTAÑAS INTERACTIVAS -->
+        <div class="bg-white border-b border-slate-200 text-slate-600">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex space-x-2 sm:space-x-6 overflow-x-auto" aria-label="Navegación Principal">
+                    <button onclick="cambiarPestana('resumen')" id="btn-tab-resumen" class="py-3.5 px-3 text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition-all tab-btn-active">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        1. Resumen y KPIs
+                    </button>
+                    <button onclick="cambiarPestana('piloto')" id="btn-tab-piloto" class="py-3.5 px-3 text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-2 hover:text-navy-900 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        2. Piloto Digital (Postulantes)
+                    </button>
+                    <button onclick="cambiarPestana('calidad')" id="btn-tab-calidad" class="py-3.5 px-3 text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-2 hover:text-navy-900 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        3. Herramientas de Calidad
+                    </button>
+                    <button onclick="cambiarPestana('codigo')" id="btn-tab-codigo" class="py-3.5 px-3 text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 hover:text-navy-900 transition-all font-medium">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        4. Código Fuente
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 1: RESUMEN Y KPIS                                             -->
+        <!-- ===================================================================== -->
+        <section id="panel-resumen" class="space-y-6">
+            
+            <!-- Banner de Impacto Global -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-navy-900">Evaluación Comparativa Antes vs. Después (54 Procesos Operativos)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        Digitalización de postulación mediante código QR, validación previa de carnet sanitario e inducción audiovisual en inocuidad (BPA) y seguridad industrial (SST).
+                    </p>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold whitespace-nowrap">
+                    ✓ 100% de Metas Alcanzadas
+                </span>
+            </div>
+
+            <!-- 4 TARJETAS KPI PRINCIPALES -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- KPI 1: Tiempo promedio de cobertura -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tiempo Cobertura (Lead Time)</span>
+                            <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Cumple</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline gap-2.5">
+                            <span id="card-kpi-tiempo" class="text-3xl font-extrabold text-navy-900">6 días</span>
+                            <span class="text-xs font-semibold text-alert-600 line-through">Antes: 16 días</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span id="card-kpi-tiempo-var" class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">-62.5%</span>
+                        <span class="text-slate-600 font-medium">Meta: ≤ 7 días</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Tasa de rotación temprana -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Rotación Temprana (&lt;30d)</span>
+                            <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Cumple</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline gap-2.5">
+                            <span class="text-3xl font-extrabold text-navy-900">10.0%</span>
+                            <span class="text-xs font-semibold text-alert-600 line-through">Antes: 26.0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">-61.5% (-16 pp)</span>
+                        <span class="text-slate-600 font-medium">Meta: ≤ 11.0%</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Costo unitario por contratación -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Costo por Contratación</span>
+                            <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Cumple</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline gap-2.5">
+                            <span class="text-3xl font-extrabold text-navy-900">S/ 270</span>
+                            <span class="text-xs font-semibold text-alert-600 line-through">Antes: S/ 580</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">-53.4% (-S/ 310)</span>
+                        <span class="text-slate-600 font-medium">Meta: ≤ S/ 300</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Satisfacción del cliente interno -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Satisfacción Cliente Interno</span>
+                            <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Cumple</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline gap-2.5">
+                            <span class="text-3xl font-extrabold text-navy-900">94.0%</span>
+                            <span class="text-xs font-semibold text-alert-600 line-through">Antes: 65.0%</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+44.6% (+29 pp)</span>
+                        <span class="text-slate-600 font-medium">Meta: ≥ 90.0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 GRÁFICOS DE BARRAS INTERACTIVOS (CHART.JS) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Gráfico 1: Comparación de Indicadores Operativos -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <div class="mb-4">
+                        <h3 class="text-base font-bold text-navy-900">Gráfico 1: Comparación de Indicadores Operativos (Antes vs. Después vs. Meta)</h3>
+                        <p class="text-xs text-slate-500">Contraste visual de desempeño operativo y conformidad sanitaria en sede Chimbote</p>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="graficoOperativo"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico 2: Flujo Económico Neto Acumulado (6 meses en S/) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <div class="mb-4">
+                        <h3 class="text-base font-bold text-navy-900">Gráfico 2: Flujo Económico Neto Acumulado (6 Meses en Soles - S/)</h3>
+                        <p class="text-xs text-slate-500">Inversión inicial S/ 480 (Mes 1) y ahorro neto acumulado de S/ 11,170 al Mes 6</p>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="graficoFinanciero"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA COMPARATIVA COMPLETA ANTES VS DESPUÉS -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-bold text-navy-900">Matriz Comparativa de Resultados (Sección 9 del Informe PCI)</h3>
+                        <p class="text-xs text-slate-500">Indicadores verificables del proceso de Reclutamiento, Selección e Inducción de Personal Operativo</p>
+                    </div>
+                    <button onclick="copiarResumenPortapapeles()" class="inline-flex items-center gap-2 px-3.5 py-2 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors self-start">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        Copiar Resumen al Portapapeles
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4 font-semibold">Indicador Evaluado</th>
+                                <th class="py-3 px-4 font-semibold text-center">Antes (Línea Base)</th>
+                                <th class="py-3 px-4 font-semibold text-center">Después (Mejora)</th>
+                                <th class="py-3 px-4 font-semibold text-center">Variación</th>
+                                <th class="py-3 px-4 font-semibold text-center">Meta</th>
+                                <th class="py-3 px-4 font-semibold text-center">Cumple</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-navy-900">Tiempo promedio de cobertura (Lead Time)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">16 días</td>
+                                <td id="tabla-kpi-tiempo" class="py-3 px-4 text-center font-bold text-navy-900">6 días</td>
+                                <td id="tabla-kpi-tiempo-var" class="py-3 px-4 text-center font-semibold text-emerald-600">-62.5 % (-10.0 días)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">≤ 7 días</td>
+                                <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">SÍ CUMPLE</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-navy-900">Tasa de rotación temprana (&lt; 30 días)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">26.0 %</td>
+                                <td class="py-3 px-4 text-center font-bold text-navy-900">10.0 %</td>
+                                <td class="py-3 px-4 text-center font-semibold text-emerald-600">-61.5 % (-16.0 pp)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">≤ 11.0 %</td>
+                                <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">SÍ CUMPLE</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-navy-900">Costo unitario por contratación</td>
+                                <td class="py-3 px-4 text-center text-slate-600">S/ 580.00</td>
+                                <td class="py-3 px-4 text-center font-bold text-navy-900">S/ 270.00</td>
+                                <td class="py-3 px-4 text-center font-semibold text-emerald-600">-53.4 % (-S/ 310)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">≤ S/ 300.00</td>
+                                <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">SÍ CUMPLE</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-navy-900">Cumplimiento de file sanitario al ingreso</td>
+                                <td class="py-3 px-4 text-center text-slate-600">74.0 %</td>
+                                <td class="py-3 px-4 text-center font-bold text-navy-900">99.0 %</td>
+                                <td class="py-3 px-4 text-center font-semibold text-emerald-600">+33.8 % (+25.0 pp)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">≥ 98.0 %</td>
+                                <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">SÍ CUMPLE</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 font-medium text-navy-900">Satisfacción del cliente interno (Logística)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">65.0 %</td>
+                                <td class="py-3 px-4 text-center font-bold text-navy-900">94.0 %</td>
+                                <td class="py-3 px-4 text-center font-semibold text-emerald-600">+44.6 % (+29.0 pp)</td>
+                                <td class="py-3 px-4 text-center text-slate-600">≥ 90.0 %</td>
+                                <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">SÍ CUMPLE</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 2: PILOTO DIGITAL (POSTULANTES)                               -->
+        <!-- ===================================================================== -->
+        <section id="panel-piloto" class="hidden space-y-6">
+            
+            <!-- Barra Superior de Simulación en Vivo -->
+            <div class="bg-navy-900 text-white rounded-xl shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-emerald-500">
+                <div>
+                    <div class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Simulador Interactivo en Vivo • Flujo QR</div>
+                    <h2 class="text-base sm:text-lg font-bold mt-0.5">Control de Postulantes Operativos – Centro de Distribución Chimbote</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-navy-950/90 border border-blue-700 px-4 py-2 rounded-lg text-center">
+                        <div class="text-[11px] text-blue-200">Contratados en Piloto</div>
+                        <div id="barra-total-contratados" class="text-lg font-extrabold text-white">3</div>
+                    </div>
+                    <div class="bg-navy-950/90 border border-emerald-600 px-4 py-2 rounded-lg text-center">
+                        <div class="text-[11px] text-emerald-200">Promedio Cobertura en Vivo</div>
+                        <div id="barra-promedio-dias" class="text-lg font-extrabold text-emerald-400">6 días</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Formulario de Registro QR (4 columnas) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 lg:col-span-4">
+                    <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-100">
+                        Registrar Postulante (Simulación QR)
+                    </h3>
+                    <form id="form-registro-qr" onsubmit="registrarCandidato(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Código / Nombre Anonimizado</label>
+                            <input type="text" id="cand-nombre" required="" placeholder="Ej. Postulante OP-058 (Chimbote)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Puesto Operativo</label>
+                            <select id="cand-puesto" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none bg-white">
+                                <option value="Auxiliar de Almacén">Auxiliar de Almacén</option>
+                                <option value="Estibador">Estibador</option>
+                                <option value="Montacarguista">Montacarguista</option>
+                                <option value="Auxiliar de Reparto">Auxiliar de Reparto</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Carnet Sanitario Vigente</label>
+                                <select id="cand-sanidad" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none bg-white">
+                                    <option value="Sí">Sí (Vigente)</option>
+                                    <option value="No">No (Pendiente)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Días Transcurridos</label>
+                                <input type="number" id="cand-dias" min="1" max="15" value="5" required="" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Etapa Actual del Proceso</label>
+                            <select id="cand-etapa" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-600 outline-none bg-white">
+                                <option value="Filtrado QR">1. Filtrado QR</option>
+                                <option value="Prueba Técnica">2. Prueba Técnica</option>
+                                <option value="Validación EMO">3. Validación EMO</option>
+                                <option value="Contratado e Inducción" selected="">4. Contratado e Inducción</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-lg shadow-sm transition-colors">
+                            + Agregar al Embudo Digital
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tabla Dinámica con Buscador y Filtros (8 columnas) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 lg:col-span-8 flex flex-col justify-between">
+                    <div>
+                        <!-- Controles de Búsqueda y Filtro -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+                            <div class="relative flex-grow max-w-xs">
+                                <input type="text" id="buscador-candidato" oninput="renderizarCandidatos()" placeholder="Buscar código o puesto..." class="w-full pl-3 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none">
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setFiltroEtapa('Todas')" data-f="Todas" class="btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white">Todas</button>
+                                <button onclick="setFiltroEtapa('Filtrado QR')" data-f="Filtrado QR" class="btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Filtrado QR</button>
+                                <button onclick="setFiltroEtapa('Prueba Técnica')" data-f="Prueba Técnica" class="btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Prueba Técnica</button>
+                                <button onclick="setFiltroEtapa('Validación EMO')" data-f="Validación EMO" class="btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Validación EMO</button>
+                                <button onclick="setFiltroEtapa('Contratado e Inducción')" data-f="Contratado e Inducción" class="btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Contratado e Inducción</button>
+                            </div>
+                        </div>
+
+                        <!-- Tabla de Candidatos -->
+                        <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-80 overflow-y-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase sticky top-0">
+                                    <tr>
+                                        <th class="py-2.5 px-3">Postulante</th>
+                                        <th class="py-2.5 px-3">Puesto</th>
+                                        <th class="py-2.5 px-3 text-center">Carnet Sanitario</th>
+                                        <th class="py-2.5 px-3">Etapa</th>
+                                        <th class="py-2.5 px-3 text-center">Días</th>
+                                        <th class="py-2.5 px-3 text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-candidatos" class="divide-y divide-slate-200 text-xs"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="mt-3 text-xs text-slate-500">
+                        * Al avanzar un postulante hasta <strong>Contratado e Inducción</strong> o registrar un nuevo ingreso, el sistema recalcula automáticamente el Lead Time en la barra superior y en la Pestaña 1.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 3: HERRAMIENTAS DE CALIDAD                                    -->
+        <!-- ===================================================================== -->
+        <section id="panel-calidad" class="hidden space-y-6">
+            
+            <!-- 1. DIAGRAMA SIPOC VISUAL EN 5 COLUMNAS -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                <div class="mb-4">
+                    <h3 class="text-base font-bold text-navy-900">1. Diagrama SIPOC del Proceso Mejorado (Anexo 02)</h3>
+                    <p class="text-xs text-slate-500">Caracterización del proceso de soporte: Reclutamiento, Selección e Inducción de Personal Operativo</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <!-- S -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <span class="inline-block px-2.5 py-1 text-xs font-extrabold bg-navy-900 text-white rounded-md mb-2.5">S • Proveedores</span>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                            <li>Jefatura de Almacén y Distribución</li>
+                            <li>Postulantes locales (Chimbote / Nuevo Chimbote)</li>
+                            <li>Centros Médicos autorizados</li>
+                        </ul>
+                    </div>
+                    <!-- I -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <span class="inline-block px-2.5 py-1 text-xs font-extrabold bg-navy-900 text-white rounded-md mb-2.5">I • Entradas</span>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                            <li>Requerimiento de personal aprobado</li>
+                            <li>Perfil de puesto operativo</li>
+                            <li>CV digital, DNI, carnet de sanidad vigente y antecedentes</li>
+                            <li>Examen Médico Ocupacional (EMO)</li>
+                        </ul>
+                    </div>
+                    <!-- P -->
+                    <div class="bg-emerald-50/60 border-2 border-emerald-600 rounded-xl p-3.5">
+                        <span class="inline-block px-2.5 py-1 text-xs font-extrabold bg-emerald-600 text-white rounded-md mb-2.5">P • Proceso</span>
+                        <ol class="text-xs text-slate-800 space-y-1.5 list-decimal pl-4 font-medium">
+                            <li>Convocatoria digital QR</li>
+                            <li>Filtrado curricular y validación sanitaria</li>
+                            <li>Prueba técnica y entrevista</li>
+                            <li>Validación de antecedentes y EMO</li>
+                            <li>Contratación e inducción BPA/SST</li>
+                        </ol>
+                    </div>
+                    <!-- O -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <span class="inline-block px-2.5 py-1 text-xs font-extrabold bg-navy-900 text-white rounded-md mb-2.5">O • Salidas</span>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                            <li>Colaborador contratado</li>
+                            <li>Legajo digital completo (99% conformidad)</li>
+                            <li>Inducción de inocuidad (BPA) y seguridad (SST) aprobada</li>
+                        </ul>
+                    </div>
+                    <!-- C -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <span class="inline-block px-2.5 py-1 text-xs font-extrabold bg-navy-900 text-white rounded-md mb-2.5">C • Clientes</span>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                            <li>Jefatura de Almacén</li>
+                            <li>Supervisores de Distribución y Flota</li>
+                            <li>Área de Aseguramiento de la Calidad</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. CICLO PHVA EN 4 TARJETAS DETALLADAS -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                <div class="mb-4">
+                    <h3 class="text-base font-bold text-navy-900">2. Ciclo de Mejora Continua PHVA (Deming)</h3>
+                    <p class="text-xs text-slate-500">Despliegue metodológico en el área de Gestión Humana – Sede Chimbote</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl p-4 bg-navy-900 text-white">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1.5">P • Planificar</div>
+                        <p class="text-xs text-blue-100 leading-relaxed">
+                            Diagnosticar las demoras por recepción física en garita (16 días de cobertura) y rotación temprana (26%). Establecer metas KPI (≤7 días y ≤11% rotación) y diseñar el flujo digital QR.
+                        </p>
+                    </div>
+                    <div class="rounded-xl p-4 bg-navy-800 text-white">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1.5">H • Hacer</div>
+                        <p class="text-xs text-blue-100 leading-relaxed">
+                            Implementar el formulario web QR, habilitar el tablero de control en tiempo real, exigir checklist digital de carnet sanitario e impartir pre-inducción audiovisual de 5 minutos antes del EMO.
+                        </p>
+                    </div>
+                    <div class="rounded-xl p-4 bg-emerald-600 text-white">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-white mb-1.5">V • Verificar</div>
+                        <p class="text-xs text-emerald-50 leading-relaxed">
+                            Evaluar 54 procesos Antes vs. 54 Después durante 12 semanas: cobertura bajó a 6 días (-62.5%), rotación cayó a 10% (-16 pp), costo unitario bajó a S/ 270 y satisfacción subió a 94%.
+                        </p>
+                    </div>
+                    <div class="rounded-xl p-4 bg-slate-800 text-white">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1.5">A • Actuar</div>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Estandarizar el Instructivo INS-GH-02, auditar quincenalmente los legajos digitales y carnets sanitarios, y replicar el modelo en otros centros de distribución regionales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. MATRIZ 5W2H COMPLETA -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-navy-900">3. Matriz 5W2H de Planificación y Ejecución (Sección 6.2)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-navy-900 text-white uppercase tracking-wider">
+                                <th class="py-3 px-4">Dimensión 5W2H</th>
+                                <th class="py-3 px-4">Despliegue Operativo en el Proyecto PCI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900 w-48">¿Qué? (What)</td>
+                                <td class="py-2.5 px-4">Digitalización de postulación QR, tablero de control KPI y pre-inducción audiovisual BPA/SST.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900">¿Por qué? (Why)</td>
+                                <td class="py-2.5 px-4">Reducir el tiempo de cobertura de 16 a ≤7 días y bajar la rotación temprana del 26.0%.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900">¿Quién? (Who)</td>
+                                <td class="py-2.5 px-4">Analista de Selección de Gestión Humana y Supervisor de Seguridad y Salud en el Trabajo (SST).</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900">¿Dónde? (Where)</td>
+                                <td class="py-2.5 px-4">Área de Gestión Humana – Empresa Agroindustrial Láctea L.G. S.A. (Centro de Distribución Chimbote).</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900">¿Cuándo? (When)</td>
+                                <td class="py-2.5 px-4">Piloto ejecutado durante 12 semanas previo e inicio de campaña de alta demanda comercial.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900">¿Cómo? (How)</td>
+                                <td class="py-2.5 px-4">Mediante formulario web QR conectado al Dashboard PCI y checklist digital sanitario obligatorio.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-navy-900">¿Cuánto? (How much)</td>
+                                <td class="py-2.5 px-4 font-bold text-emerald-700">Inversión única de S/ 480.00 (configuración web QR, señalética y edición de video de inducción).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 4: CÓDIGO FUENTE (VISOR OSCURO, COPIAR Y DESCARGAR)           -->
+        <!-- ===================================================================== -->
+        <section id="panel-codigo" class="space-y-5 hidden">
+            
+            <!-- Encabezado y Botones de Acción -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold bg-slate-900 text-emerald-400 rounded-md font-mono">index.html</span>
+                        <h2 class="text-base font-bold text-navy-900">Código Fuente Completo y Autocontenido</h2>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1">
+                        Descarga este archivo <strong>index.html</strong> para abrirlo directamente en cualquier navegador o subirlo gratis a <strong>Netlify Drop</strong> / <strong>GitHub Pages</strong> y obtener tu enlace web para el Anexo 01 del informe.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                    <button onclick="copiarCodigoFuente()" class="inline-flex items-center gap-2 px-4 py-2.5 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        Copiar Código Fuente
+                    </button>
+                    <button onclick="descargarIndexHtml()" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Descargar index.html
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visor Estilo Editor Oscuro (#0f172a) con Numeración de Líneas -->
+            <div class="rounded-xl overflow-hidden shadow-lg border border-slate-800 bg-[#0f172a]">
+                <!-- Barra Superior Estilo IDE -->
+                <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span class="ml-2 text-xs font-mono text-slate-400">Dashboard-PCI-Gestion-Humana/index.html</span>
+                    </div>
+                    <span id="contador-lineas" class="text-xs font-mono text-slate-400">Cargando líneas...</span>
+                </div>
+
+                <!-- Contenedor de Código con Números de Línea -->
+                <div class="code-scroll max-h-[540px] overflow-auto p-4 font-mono text-xs leading-relaxed text-slate-100">
+                    <table class="w-full border-collapse">
+                        <tbody id="visor-codigo-tabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div>
+                <strong>Proyecto de Certificación Intermedia (PCI)</strong> — Gestión de Procesos y de la Calidad | UCV Nuevo Chimbote, 2026
+            </div>
+            <div>
+                Empresa Agroindustrial Láctea L.G. S.A. (Anonimizada) • Datos operativos simulados
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS DE LÓGICA E INTERACTIVIDAD -->
+    <script>
+        // Estado inicial de candidatos (Promedio contratados = (5 + 6 + 7)/3 = 6.0 días)
+        let listaCandidatos = [
+            { id: 1, nombre: "Postulante OP-052 (Chimbote)", puesto: "Auxiliar de Almacén", sanidad: "Sí", etapa: "Contratado e Inducción", dias: 5 },
+            { id: 2, nombre: "Postulante OP-053 (Nuevo Chimbote)", puesto: "Auxiliar de Reparto", sanidad: "Sí", etapa: "Contratado e Inducción", dias: 6 },
+            { id: 3, nombre: "Postulante OP-054 (Chimbote)", puesto: "Montacarguista", sanidad: "Sí", etapa: "Contratado e Inducción", dias: 7 },
+            { id: 4, nombre: "Postulante OP-055 (Santa)", puesto: "Estibador", sanidad: "Sí", etapa: "Validación EMO", dias: 4 },
+            { id: 5, nombre: "Postulante OP-056 (Nuevo Chimbote)", puesto: "Auxiliar de Almacén", sanidad: "Sí", etapa: "Prueba Técnica", dias: 3 },
+            { id: 6, nombre: "Postulante OP-057 (Chimbote)", puesto: "Auxiliar de Reparto", sanidad: "No", etapa: "Filtrado QR", dias: 1 }
+        ];
+
+        const etapasOrden = ["Filtrado QR", "Prueba Técnica", "Validación EMO", "Contratado e Inducción"];
+        let filtroEtapaActual = "Todas";
+        let chartOperativoInstance = null;
+        let chartFinancieroInstance = null;
+        let codigoFuenteLimpioCache = "";
+
+        // Notificación Toast sin alert()
+        function mostrarNotificacion(mensaje, tipo = "ok") {
+            const cont = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const estilo = tipo === "ok"
+                ? "bg-navy-900 border-emerald-500 text-white"
+                : "bg-alert-600 border-red-300 text-white";
+            el.className = `toast-anim border-l-4 ${estilo} px-4 py-3 rounded-lg shadow-lg text-xs sm:text-sm font-medium max-w-sm`;
+            el.textContent = mensaje;
+            cont.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.25s ease";
+                setTimeout(() => el.remove(), 250);
+            }, 3000);
+        }
+
+        // Navegación entre las 4 pestañas
+        function cambiarPestana(nombre) {
+            const tabs = ["resumen", "piloto", "calidad", "codigo"];
+            tabs.forEach(t => {
+                document.getElementById(`panel-${t}`).classList.add("hidden");
+                const btn = document.getElementById(`btn-tab-${t}`);
+                btn.classList.remove("tab-btn-active");
+                btn.classList.add("font-medium");
+            });
+
+            document.getElementById(`panel-${nombre}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`btn-tab-${nombre}`);
+            activeBtn.classList.add("tab-btn-active");
+            activeBtn.classList.remove("font-medium");
+
+            if (nombre === "codigo") {
+                actualizarVisorCodigo();
+            }
+        }
+
+        // Recalcular promedio de días de cobertura en tiempo real
+        function recalcularKPIsEnVivo() {
+            const contratados = listaCandidatos.filter(c => c.etapa === "Contratado e Inducción");
+            const totalContratados = contratados.length;
+            const promedio = totalContratados > 0
+                ? Number((contratados.reduce((sum, c) => sum + Number(c.dias), 0) / totalContratados).toFixed(1))
+                : 6.0;
+
+            const diff = (promedio - 16).toFixed(1);
+            const varPct = (((promedio - 16) / 16) * 100).toFixed(1);
+
+            // Actualizar barra superior de simulación
+            document.getElementById("barra-total-contratados").textContent = totalContratados;
+            document.getElementById("barra-promedio-dias").textContent = `${promedio} días`;
+
+            // Actualizar KPI y Tabla en Pestaña 1
+            document.getElementById("card-kpi-tiempo").textContent = `${promedio} días`;
+            document.getElementById("card-kpi-tiempo-var").textContent = `${varPct}%`;
+            document.getElementById("tabla-kpi-tiempo").textContent = `${promedio} días`;
+            document.getElementById("tabla-kpi-tiempo-var").textContent = `${varPct} % (${diff} días)`;
+
+            // Actualizar Gráfico 1
+            if (chartOperativoInstance) {
+                chartOperativoInstance.data.datasets[1].data[0] = promedio;
+                chartOperativoInstance.update();
+            }
+        }
+
+        // Renderizar tabla de candidatos en Pestaña 2
+        function renderizarCandidatos() {
+            const tbody = document.getElementById("tbody-candidatos");
+            const textoBusqueda = document.getElementById("buscador-candidato").value.toLowerCase().trim();
+
+            const filtrados = listaCandidatos.filter(c => {
+                const coincideEtapa = filtroEtapaActual === "Todas" || c.etapa === filtroEtapaActual;
+                const coincideTexto = c.nombre.toLowerCase().includes(textoBusqueda) || c.puesto.toLowerCase().includes(textoBusqueda);
+                return coincideEtapa && coincideTexto;
+            });
+
+            tbody.innerHTML = "";
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No se encontraron postulantes con los filtros seleccionados.</td></tr>`;
+                return;
+            }
+
+            filtrados.forEach(c => {
+                let badgeEtapa = "bg-slate-100 text-slate-700";
+                if (c.etapa === "Contratado e Inducción") badgeEtapa = "bg-emerald-100 text-emerald-800 font-bold";
+                else if (c.etapa === "Validación EMO") badgeEtapa = "bg-indigo-100 text-indigo-800 font-semibold";
+                else if (c.etapa === "Prueba Técnica") badgeEtapa = "bg-blue-100 text-blue-800 font-semibold";
+
+                const badgeSanidad = c.sanidad === "Sí"
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Sí</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-red-50 text-alert-600 border border-red-200 font-semibold">No</span>`;
+
+                const esFinal = c.etapa === "Contratado e Inducción";
+
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-semibold text-navy-900">${c.nombre}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${c.puesto}</td>
+                    <td class="py-2.5 px-3 text-center">${badgeSanidad}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] ${badgeEtapa}">${c.etapa}</span></td>
+                    <td class="py-2.5 px-3 text-center font-bold text-navy-900">${c.dias} d</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+                        ${!esFinal
+                            ? `<button onclick="avanzarEtapaCandidato(${c.id})" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[11px] font-semibold transition-colors" title="Avanzar a siguiente etapa">Avanzar →</button>`
+                            : `<span class="text-[11px] text-emerald-600 font-bold mr-1">✓ Activo</span>`
+                        }
+                        <button onclick="eliminarCandidato(${c.id})" class="px-2 py-1 bg-red-50 hover:bg-alert-600 text-alert-600 hover:text-white border border-red-200 rounded text-[11px] font-semibold transition-colors" title="Eliminar registro">Eliminar</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function setFiltroEtapa(etapa) {
+            filtroEtapaActual = etapa;
+            document.querySelectorAll(".btn-filtro").forEach(b => {
+                if (b.dataset.f === etapa) {
+                    b.className = "btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white";
+                } else {
+                    b.className = "btn-filtro px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200";
+                }
+            });
+            renderizarCandidatos();
+        }
+
+        function registrarCandidato(e) {
+            e.preventDefault();
+            const nombre = document.getElementById("cand-nombre").value.trim();
+            const puesto = document.getElementById("cand-puesto").value;
+            const sanidad = document.getElementById("cand-sanidad").value;
+            const dias = parseInt(document.getElementById("cand-dias").value, 10);
+            const etapa = document.getElementById("cand-etapa").value;
+
+            if (!nombre) return;
+
+            listaCandidatos.unshift({
+                id: Date.now(),
+                nombre,
+                puesto,
+                sanidad,
+                etapa,
+                dias
+            });
+
+            document.getElementById("form-registro-qr").reset();
+            document.getElementById("cand-dias").value = 5;
+            document.getElementById("cand-etapa").value = "Contratado e Inducción";
+
+            renderizarCandidatos();
+            recalcularKPIsEnVivo();
+            mostrarNotificacion(`Postulante "${nombre}" agregado correctamente.`);
+        }
+
+        function avanzarEtapaCandidato(id) {
+            const idx = listaCandidatos.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            const posActual = etapasOrden.indexOf(listaCandidatos[idx].etapa);
+            if (posActual < etapasOrden.length - 1) {
+                listaCandidatos[idx].etapa = etapasOrden[posActual + 1];
+                listaCandidatos[idx].dias = Math.min(listaCandidatos[idx].dias + 1, 7);
+                if (listaCandidatos[idx].etapa === "Contratado e Inducción") {
+                    listaCandidatos[idx].sanidad = "Sí";
+                }
+                renderizarCandidatos();
+                recalcularKPIsEnVivo();
+                mostrarNotificacion(`${listaCandidatos[idx].nombre} avanzó a: ${listaCandidatos[idx].etapa}`);
+            }
+        }
+
+        function eliminarCandidato(id) {
+            listaCandidatos = listaCandidatos.filter(c => c.id !== id);
+            renderizarCandidatos();
+            recalcularKPIsEnVivo();
+            mostrarNotificacion("Registro eliminado del embudo.", "error");
+        }
+
+        // Copiar resumen comparativo al portapapeles
+        function copiarResumenPortapapeles() {
+            const resumen =
+`RESULTADOS COMPARATIVOS ANTES VS. DESPUÉS – PROYECTO PCI (UCV NUEVO CHIMBOTE)
+Organización: Empresa Agroindustrial Láctea L.G. S.A. – Centro de Distribución Chimbote
+Proceso de Soporte: Reclutamiento, Selección e Inducción de Personal Operativo (Gestión Humana)
+
+- Tiempo promedio de cobertura: Antes 16 días -> Después ${document.getElementById("tabla-kpi-tiempo").textContent} (${document.getElementById("tabla-kpi-tiempo-var").textContent}) | Meta: <= 7 días (SÍ CUMPLE)
+- Tasa de rotación temprana (< 30 días): Antes 26.0% -> Después 10.0% (-61.5%) | Meta: <= 11.0% (SÍ CUMPLE)
+- Costo unitario por contratación: Antes S/ 580.00 -> Después S/ 270.00 (-53.4%) | Meta: <= S/ 300.00 (SÍ CUMPLE)
+- Cumplimiento de file sanitario: Antes 74.0% -> Después 99.0% (+33.8%) | Meta: >= 98.0% (SÍ CUMPLE)
+- Satisfacción del cliente interno: Antes 65.0% -> Después 94.0% (+44.6%) | Meta: >= 90.0% (SÍ CUMPLE)`;
+
+            const temp = document.createElement("textarea");
+            temp.value = resumen;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                mostrarNotificacion("Resumen comparativo copiado al portapapeles.");
+            } catch (err) {
+                mostrarNotificacion("No se pudo copiar el resumen.", "error");
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Obtener el código fuente HTML limpio y completo de la propia aplicación
+        function obtenerCodigoFuenteLimpio() {
+            const clonDoc = document.documentElement.cloneNode(true);
+
+            // Limpiar contenidos generados dinámicamente en tiempo de ejecución para que el archivo descargado arranque limpio
+            const visorTabla = clonDoc.querySelector("#visor-codigo-tabla");
+            if (visorTabla) visorTabla.innerHTML = "";
+
+            const contadorLineas = clonDoc.querySelector("#contador-lineas");
+            if (contadorLineas) contadorLineas.textContent = "Cargando líneas...";
+
+            const toastCont = clonDoc.querySelector("#toast-container");
+            if (toastCont) toastCont.innerHTML = "";
+
+            const tbodyCand = clonDoc.querySelector("#tbody-candidatos");
+            if (tbodyCand) tbodyCand.innerHTML = "";
+
+            // Restablecer pestaña activa por defecto a "resumen"
+            ["resumen", "piloto", "calidad", "codigo"].forEach(t => {
+                const p = clonDoc.querySelector(`#panel-${t}`);
+                const b = clonDoc.querySelector(`#btn-tab-${t}`);
+                if (p) {
+                    if (t === "resumen") p.classList.remove("hidden");
+                    else p.classList.add("hidden");
+                }
+                if (b) {
+                    if (t === "resumen") {
+                        b.classList.add("tab-btn-active");
+                        b.classList.remove("font-medium");
+                    } else {
+                        b.classList.remove("tab-btn-active");
+                        b.classList.add("font-medium");
+                    }
+                }
+            });
+
+            // Eliminar estilos inline inyectados por Chart.js en los canvas
+            clonDoc.querySelectorAll("canvas").forEach(cv => {
+                cv.removeAttribute("style");
+                cv.removeAttribute("width");
+                cv.removeAttribute("height");
+            });
+
+            return "<!DOCTYPE html>\n" + clonDoc.outerHTML;
+        }
+
+        // Escapar caracteres HTML para renderizado seguro en el visor oscuro
+        function escaparHTML(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Renderizar código fuente con numeración de líneas en la Pestaña 4
+        function actualizarVisorCodigo() {
+            codigoFuenteLimpioCache = obtenerCodigoFuenteLimpio();
+            const lineas = codigoFuenteLimpioCache.split("\n");
+            document.getElementById("contador-lineas").textContent = `${lineas.length} líneas • HTML5 / Tailwind / Chart.js`;
+
+            const tbody = document.getElementById("visor-codigo-tabla");
+            const fragmento = document.createDocumentFragment();
+
+            lineas.forEach((linea, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-800/60";
+                tr.innerHTML = `
+                    <td class="select-none text-right pr-4 pl-2 text-slate-500 w-12 align-top">${idx + 1}</td>
+                    <td class="whitespace-pre text-slate-100 pr-4">${escaparHTML(linea)}</td>
+                `;
+                fragmento.appendChild(tr);
+            });
+
+            tbody.innerHTML = "";
+            tbody.appendChild(fragmento);
+        }
+
+        // Copiar todo el código fuente al portapapeles
+        function copiarCodigoFuente() {
+            if (!codigoFuenteLimpioCache) {
+                codigoFuenteLimpioCache = obtenerCodigoFuenteLimpio();
+            }
+            const temp = document.createElement("textarea");
+            temp.value = codigoFuenteLimpioCache;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                mostrarNotificacion("¡Código fuente completo copiado al portapapeles!");
+            } catch (err) {
+                mostrarNotificacion("Error al copiar el código fuente.", "error");
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Descargar directamente el archivo index.html
+        function descargarIndexHtml() {
+            if (!codigoFuenteLimpioCache) {
+                codigoFuenteLimpioCache = obtenerCodigoFuenteLimpio();
+            }
+            const blob = new Blob([codigoFuenteLimpioCache], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement("a");
+            enlace.href = url;
+            enlace.download = "index.html";
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
+            mostrarNotificacion("Archivo index.html descargado. Listo para abrir o subir a Netlify Drop.");
+        }
+
+        // Inicializar Gráficos Chart.js
+        function inicializarGraficos() {
+            // Gráfico 1: Comparación de Indicadores Operativos
+            const ctx1 = document.getElementById("graficoOperativo").getContext("2d");
+            chartOperativoInstance = new Chart(ctx1, {
+                type: "bar",
+                data: {
+                    labels: [
+                        "Tiempo Cobertura (Días)",
+                        "Rotación Temprana (%)",
+                        "Cumplimiento File (%)",
+                        "Satisfacción Jefes (%)"
+                    ],
+                    datasets: [
+                        {
+                            label: "Antes (Línea Base)",
+                            data: [16, 26, 74, 65],
+                            backgroundColor: "#94a3b8",
+                            borderRadius: 6
+                        },
+                        {
+                            label: "Después (Mejora)",
+                            data: [6, 10, 99, 94],
+                            backgroundColor: "#1e3a8a",
+                            borderRadius: 6
+                        },
+                        {
+                            label: "Meta Objetivo",
+                            data: [7, 11, 98, 90],
+                            backgroundColor: "#059669",
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { font: { family: "Inter", size: 12 } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 110,
+                            grid: { color: "#f1f5f9" }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico 2: Flujo Económico Neto Acumulado (6 meses en S/)
+            const ctx2 = document.getElementById("graficoFinanciero").getContext("2d");
+            const datosFlujo = [-480, 1850, 4180, 6510, 8840, 11170];
+            chartFinancieroInstance = new Chart(ctx2, {
+                type: "bar",
+                data: {
+                    labels: ["Mes 1", "Mes 2", "Mes 3", "Mes 4", "Mes 5", "Mes 6"],
+                    datasets: [
+                        {
+                            label: "Flujo Económico Neto Acumulado (S/)",
+                            data: datosFlujo,
+                            backgroundColor: datosFlujo.map(v => v < 0 ? "#dc2626" : "#059669"),
+                            borderRadius: 6,
+                            barPercentage: 0.55
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    return `Acumulado: S/ ${Number(ctx.raw).toLocaleString("es-PE")}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: function(val) {
+                                    return "S/ " + Number(val).toLocaleString("es-PE");
+                                }
+                            },
+                            grid: { color: "#f1f5f9" }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            inicializarGraficos();
+            renderizarCandidatos();
+            recalcularKPIsEnVivo();
+        };
+    </script>
+
+</body></html>
